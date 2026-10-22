@@ -1,0 +1,18 @@
+{
+  "SHP-1001": {
+    "carrier": "dhl",
+    "mode": "air",
+    "origin": "CN-SHA",
+    "destination": "AU-SYD",
+    "customer": "Acme Retail",
+    "cold_chain": false,
+    "temp_range_c": null,
+    "sla_delivery_date": "2026-10-24",
+    "events": [
+      {"code": "PU", "timestamp": "2026-10-15T08:00:00Z", "location": "Shanghai"},
+      {"code": "AR", "timestamp": "2026-10-17T22:10:00Z", "location": "Sydney"},
+      {"code": "HE", "timestamp": "2026-10-18T09:00:00Z", "location": "Sydney Customs", "notes": "Held for inspection"}
+    ],
+    "telemetry": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "AU": {
+    "holidays": ["2026-10-18"],
+    "delay_windows": [{"start": "2026-12-20", "end": "2026-12-31", "note": "Year-end backlog"}]
+  },
+  "CN": {"holidays": ["2026-10-01"], "delay_windows": []},
+  "DE": {"holidays": ["2026-10-03"], "delay_windows": []}
+}
