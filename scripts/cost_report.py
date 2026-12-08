@@ -10,6 +10,7 @@
 # and override with PRICES='{"model-name": [input, output], ...}'.
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -36,6 +37,9 @@ PRICES.update(json.loads(os.getenv("PRICES", "{}")))
 SHIPMENTS = ["SHP-1001", "SHP-1004", "SHP-1007", "SHP-1008", "SHP-1009",
              "SHP-1010", "SHP-1002", "SHP-1005", "SHP-1006", "SHP-1003"]
 SLEEP = float(os.getenv("EVAL_SLEEP", "10"))
+# A provider failure (timeout, 5xx, rate limit / quota) is not a cost saving: count it and refuse to report.
+PROVIDER_ERROR = re.compile(r"APITimeoutError|InternalServerError|RateLimitError|APIConnectionError|NotFoundError|"
+                            r"ServiceUnavailable|all models unavailable|Could not produce a valid result", re.I)
 
 
 def cost(calls: list[tuple[str, int, int]]) -> float:
@@ -62,26 +66,32 @@ agent._record_usage = recording
 
 def run_baseline() -> dict:
     _calls.clear()
-    start = time.perf_counter()
+    start, failed = time.perf_counter(), []
     for sid in SHIPMENTS:
         answer, errors = agent.run_agent(f"Triage shipment {sid}.", models=MODEL_TIERS["strong"])
-        agent.to_structured(sid, answer, errors, models=MODEL_TIERS["strong"])
+        result = agent.to_structured(sid, answer, errors, models=MODEL_TIERS["strong"])
+        if PROVIDER_ERROR.search(f"{answer} {result.reasoning}"):
+            failed.append(sid)
         time.sleep(SLEEP)
-    return summary("A. baseline (all strong, no cache)", time.perf_counter() - start - SLEEP * len(SHIPMENTS))
+    out = summary("A. baseline (all strong, no cache)", time.perf_counter() - start - SLEEP * len(SHIPMENTS))
+    out["failed"] = failed
+    return out
 
 
 def run_routed(client, label: str) -> dict:
     _calls.clear()
-    start, hits, tiers = time.perf_counter(), 0, {}
+    start, hits, tiers, failed = time.perf_counter(), 0, {}, []
     for sid in SHIPMENTS:
         r = client.post("/triage", json={"shipment_id": sid})
+        if r.status_code != 200 or PROVIDER_ERROR.search(r.json().get("reasoning", "")):
+            failed.append(sid)
         hits += r.headers.get("x-cache") == "hit"
         tier = r.headers.get("x-model-tier", "?")
         tiers[tier] = tiers.get(tier, 0) + 1
         if r.headers.get("x-cache") != "hit":
             time.sleep(SLEEP)
     out = summary(label, time.perf_counter() - start)
-    out.update(cache_hits=hits, tiers=tiers)
+    out.update(cache_hits=hits, tiers=tiers, failed=failed)
     return out
 
 
@@ -104,7 +114,13 @@ def main():
         rows.append(run_routed(client, "B. routing (first pass)"))
         rows.append(run_routed(client, "C. routing + result cache (repeat pass)"))
 
-    base = rows[0]["usd"] or 1e-12
+    problems = {r["label"]: r["failed"] for r in rows if r["failed"]}
+    if problems or not rows[0]["llm_calls"]:
+        for label, sids in problems.items():
+            print(f"⚠️  {label}: provider errors on {', '.join(sids)}")
+        sys.exit("❌ The model provider failed (timeout / 5xx / quota), so these numbers would be wrong. "
+                 "Nothing was written. Wait for the quota to reset (or raise EVAL_SLEEP) and run again.")
+    base = rows[0]["usd"]
     lines = ["| Scenario | LLM calls | Input tokens | Output tokens | Est. cost / 1,000 triages | vs baseline |",
              "| --- | ---: | ---: | ---: | ---: | ---: |"]
     for i, r in enumerate(rows):

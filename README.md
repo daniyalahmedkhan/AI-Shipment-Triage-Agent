@@ -13,7 +13,7 @@
 ![Docker](https://img.shields.io/badge/Docker-hardened-2496ED?logo=docker&logoColor=white)
 [![agent-ci](https://github.com/daniyalahmedkhan/AI-Shipment-Triage-Agent/actions/workflows/agent-ci.yml/badge.svg)](https://github.com/daniyalahmedkhan/AI-Shipment-Triage-Agent/actions/workflows/agent-ci.yml)
 
-<!-- LIVE_DEMO_LINK -->
+**[Live demo](https://ai-shipment-triage-agent-production.up.railway.app)** · [API docs](https://ai-shipment-triage-agent-production.up.railway.app/docs) · [Runbook](docs/RUNBOOK.md)
 
 </div>
 
