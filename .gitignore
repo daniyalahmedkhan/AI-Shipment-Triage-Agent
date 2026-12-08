@@ -1,7 +1,13 @@
 .env
-.venv/
+.venv*/
 __pycache__/
 node_modules/
 *.pyc
 .DS_Store
 .pytest_cache/
+logs/
+.promptfoo/
+
+# local video files (never commit)
+_video_frames/
+*.mp4
