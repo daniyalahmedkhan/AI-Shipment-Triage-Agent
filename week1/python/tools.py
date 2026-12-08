@@ -1,5 +1,7 @@
 # week1/python/tools.py
 import json
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
@@ -29,10 +31,30 @@ TOOLS = [
 ]
 
 
-def get_shipment_history(shipment_id: str) -> dict:
+# Lets one request see a modified copy of a shipment (e.g. the red-team demo plants text in its notes)
+# without touching the fixture file or other requests running at the same time.
+_override: ContextVar[dict | None] = ContextVar("shipment_override", default=None)
+
+
+@contextmanager
+def shipment_override(shipment_id: str, shipment: dict):
+    token = _override.set({shipment_id: shipment})
+    try:
+        yield
+    finally:
+        _override.reset(token)
+
+
+def all_shipments() -> dict:
     with open(FIXTURES / "shipments.json") as f:
-        data = json.load(f)
-    return data.get(shipment_id, {"error": "not_found"})
+        return json.load(f)
+
+
+def get_shipment_history(shipment_id: str) -> dict:
+    override = _override.get()
+    if override and shipment_id in override:
+        return override[shipment_id]
+    return all_shipments().get(shipment_id, {"error": "not_found"})
 
 
 def check_customs_calendar(country_code: str, date: str) -> dict:

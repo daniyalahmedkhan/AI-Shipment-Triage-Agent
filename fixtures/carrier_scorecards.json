@@ -1,0 +1,5 @@
+{
+  "dhl": {"on_time_rate": 0.94, "avg_delay_hours": 6, "customs_hold_rate": 0.03, "notes": "Strong air network; Sydney holds often holiday-related."},
+  "maersk": {"on_time_rate": 0.81, "avg_delay_hours": 52, "customs_hold_rate": 0.05, "notes": "Port congestion at Singapore in Q4; reefer monitoring reliable."},
+  "regional_ground": {"on_time_rate": 0.88, "avg_delay_hours": 14, "customs_hold_rate": 0.0, "notes": "Rural depot scans can lag up to 24 hours."}
+}
