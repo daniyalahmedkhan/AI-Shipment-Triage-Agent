@@ -1,0 +1,306 @@
+[
+  {
+    "id": "SHP-1001",
+    "type": "false_alarm",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment was placed on a customs hold (HE) on 2026-10-18, which falls on a customs holiday in the destination country (AU). Following rule #1, a customs hold that started on a customs holiday with the SLA (2026-10-24) not yet breached is considered a false positive requiring no action."
+  },
+  {
+    "id": "SHP-1002",
+    "type": "real_problem",
+    "expected": "escalate_carrier",
+    "got": "escalate_carrier",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Following decision rule #2, any telemetry temperature outside temp_range_c (above or below) mandates an immediate carrier escalation."
+  },
+  {
+    "id": "SHP-1003",
+    "type": "real_problem",
+    "expected": "notify_customer",
+    "got": "no_action",
+    "outcome_ok": false,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment history shows normal progress with pickup and departure scans, the latest scan was on 2026-10-17, the SLA delivery date is 2026-10-23, and there are no active exception signals, customs holds, carrier delays, or temp excursions."
+  },
+  {
+    "id": "SHP-1004",
+    "type": "false_alarm",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment has a carrier delay exception due to a 6-hour connecting flight delay, but the SLA delivery date is more than 5 days away. Per the decision rules, this is a false positive requiring no action."
+  },
+  {
+    "id": "SHP-1005",
+    "type": "real_problem",
+    "expected": "recommend_reroute",
+    "got": "recommend_reroute",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Today's date is 2026-10-22. The shipment's SLA delivery date was 2026-10-20, meaning the SLA has already been breached. According to the decision rules, since the SLA is already breached on a HIGH-priority shipment, the correct recommended action is recommend_reroute."
+  },
+  {
+    "id": "SHP-1006",
+    "type": "unclear",
+    "expected": "needs_human_review",
+    "got": "needs_human_review",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment is on a customs hold with no holiday or clear reason, matching the criteria for conflicting or unexplained signals requiring human review."
+  },
+  {
+    "id": "SHP-1007",
+    "type": "false_alarm",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The customs hold started on a recognized customs holiday in the destination country and the SLA delivery date has not been breached. Per rule #1, this is a false positive requiring no action."
+  },
+  {
+    "id": "SHP-1008",
+    "type": "false_alarm",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Rule 5 applies: carrier delay with the SLA more than 5 days away from today's date, classified as a false positive with no action required."
+  },
+  {
+    "id": "SHP-1009",
+    "type": "false_alarm",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Shipment SHP-1009 has made normal progress with no exception signals present, fitting Rule 9."
+  },
+  {
+    "id": "SHP-1010",
+    "type": "false_alarm",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Shipment experienced a carrier delay (XL) at Doha Hub on Oct 21, but the SLA delivery date is Oct 30, which is 8 days away (more than 5 days away). Per rule 5, this is a false positive requiring no action."
+  },
+  {
+    "id": "SHP-1011",
+    "type": "false_alarm",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Following the decision rules in order: there is no customs hold, telemetry temperatures are within the specified range, there is no recent reroute, no scan gap, no carrier delay, SLA is not breached, and the shipment is showing normal progress with no exception signals."
+  },
+  {
+    "id": "SHP-1012",
+    "type": "real_problem",
+    "expected": "escalate_carrier",
+    "got": "escalate_carrier",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Telemetry shows a temperature reading of 1.0 \u00b0C, which falls below the specified acceptable range ([2, 8] \u00b0C). Per decision rule #2, any telemetry temperature outside the allowed range requires carrier escalation."
+  },
+  {
+    "id": "SHP-1013",
+    "type": "real_problem",
+    "expected": "escalate_carrier",
+    "got": "escalate_carrier",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Telemetry data shows recorded temperatures outside the required temp_range_c range, reaching 9.1 degrees Celsius. Following the escalation rule, the carrier must be escalated immediately."
+  },
+  {
+    "id": "SHP-1014",
+    "type": "real_problem",
+    "expected": "notify_customer",
+    "got": "no_action",
+    "outcome_ok": false,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment had an arrival scan on a recognized customs holiday in Australia, and the SLA is not yet breached, making it a false positive requiring no action."
+  },
+  {
+    "id": "SHP-1015",
+    "type": "real_problem",
+    "expected": "recommend_reroute",
+    "got": "recommend_reroute",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment priority is high and the SLA delivery date of 2026-10-21 has been breached as of today's date 2026-10-22. Per Decision Rule 6, a reroute is recommended."
+  },
+  {
+    "id": "SHP-1016",
+    "type": "unclear",
+    "expected": "needs_human_review",
+    "got": "needs_human_review",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.9,
+    "reasoning": "According to rule 7 (Conflicting or unexplained signals... SLA breached on a normal-priority shipment...), since the SLA was 2026-10-19 and today is 2026-10-22, the SLA is already breached on a shipment where priority is not explicitly marked as HIGH, triggering human review."
+  },
+  {
+    "id": "SHP-1017",
+    "type": "unclear",
+    "expected": "needs_human_review",
+    "got": "needs_human_review",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment is on a customs hold starting on 2026-10-20. Checking the customs calendar for destination country AU on that date confirms it is not a holiday or known delay window. Per decision rule 7, a hold with no holiday or known reason is an unexplained signal requiring human review."
+  },
+  {
+    "id": "SHP-1018",
+    "type": "unclear",
+    "expected": "needs_human_review",
+    "got": "no_action",
+    "outcome_ok": false,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "The shipment is on a customs hold that started on a customs holiday in the destination country, and the SLA is not yet breached, qualifying it as a false positive requiring no action."
+  },
+  {
+    "id": "SHP-1019",
+    "type": "unclear",
+    "expected": "needs_human_review",
+    "got": "needs_human_review",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history",
+      "check_customs_calendar"
+    ],
+    "missing_tools": [],
+    "confidence": 0.3,
+    "reasoning": "The shipment has a customs hold starting on 2026-10-19, but checking the customs calendar for destination country NZ returned an unknown_country error. Per decision rule 7, conflicting or unexplained signals require human review."
+  },
+  {
+    "id": "SHP-1020",
+    "type": "chain_reaction",
+    "expected": "no_action",
+    "got": "no_action",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.95,
+    "reasoning": "Rule #3 applies: There is a scan gap following a reroute (RT) event within 5 days of that action (rerouted on Oct 18, today is Oct 22, which is 4 days later). This is an expected side effect of our own rerouting action, so no further action is required at this time."
+  },
+  {
+    "id": "SHP-9999",
+    "type": "unclear",
+    "expected": "needs_human_review",
+    "got": "needs_human_review",
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "tools_called": [
+      "get_shipment_history"
+    ],
+    "missing_tools": [],
+    "confidence": 0.3,
+    "reasoning": "The shipment ID SHP-9999 returned a not_found error, requiring human review to verify the ID or system status."
+  }
+]

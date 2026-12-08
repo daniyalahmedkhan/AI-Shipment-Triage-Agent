@@ -1,0 +1,13 @@
+# promptfoo regression suite (Week 3, Build 5): the same golden cases as tests/run_evals.py,
+# run through promptfoo for its side-by-side report (`npx promptfoo view`).
+#
+#   cd promptfoo && npx promptfoo@0.127.0 eval -j 1 --delay 12000
+#
+# -j 1 and --delay keep us under the Gemini free-tier rate limit (15 requests/minute).
+description: "Shipment triage regression suite"
+prompts:
+  - "Triage shipment {{shipment_id}}."
+providers:
+  - id: "file://provider.py"
+    label: triage-agent (gemini, Week 1 loop + guardrails)
+tests: file://golden_tests.yaml

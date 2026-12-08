@@ -1,0 +1,4 @@
+# Live evals against Gemini (regression, trajectory with DeepEval, promptfoo provider)
+-r requirements-ci.txt
+deepeval==4.3.7
+google-genai==3.7.0
