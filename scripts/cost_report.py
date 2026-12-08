@@ -31,6 +31,7 @@ agent.VERBOSE = agent.SHOW_TIMING = False
 PRICES = {                                       # USD per 1M tokens: [input, output] (estimates, see above)
     "gemini-3.5-flash-lite": [0.30, 2.50],
     "gemini-3.1-flash-lite": [0.25, 1.50],
+    "gemini-3.5-flash": [1.50, 9.00],
     "gemini-3.8-flash": [0.75, 3.75],
 }
 PRICES.update(json.loads(os.getenv("PRICES", "{}")))

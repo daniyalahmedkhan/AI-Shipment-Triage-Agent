@@ -35,7 +35,7 @@ client = OpenAI(
 )
 
 MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
-FALLBACK_MODELS = list(dict.fromkeys([MODEL, "gemini-3.1-flash-lite", "gemini-3.8-flash"]))  # no duplicates
+FALLBACK_MODELS = list(dict.fromkeys([MODEL, "gemini-3.1-flash-lite", "gemini-3.5-flash"]))  # no duplicates
 RETRYABLE = (APITimeoutError, APIConnectionError, RateLimitError, InternalServerError)
 
 VERBOSE = True        # demo.py turns this off to show its own nicer output

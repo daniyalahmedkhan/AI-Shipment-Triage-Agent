@@ -17,7 +17,7 @@ MODEL_TIERS = {
     # same-tier fallback is fine: both are small, cheap models
     "cheap": [m.strip() for m in os.getenv("CHEAP_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",")],
     # no cheap model in this list on purpose -> degraded mode instead of a silent downgrade
-    "strong": [m.strip() for m in os.getenv("STRONG_MODELS", "gemini-3.8-flash").split(",")],
+    "strong": [m.strip() for m in os.getenv("STRONG_MODELS", "gemini-3.5-flash,gemini-3.8-flash").split(",")],
 }
 
 CONFIDENCE_FLOOR = float(os.getenv("ESCALATE_BELOW_CONFIDENCE", "0.6"))

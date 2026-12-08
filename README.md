@@ -243,7 +243,7 @@ Full review: **[SECURITY_REVIEW.md](SECURITY_REVIEW.md)** (6 course controls, fi
 | Technique | How |
 |---|---|
 | Rules route (tier 0) | Textbook cases are decided in code with no model call: a customs hold that started on a customs holiday (rule 1) and a cold-chain temperature breach (rule 2), only when nothing else is going on. Covers 6 of the 27 golden cases, all correct (unit-tested) |
-| Model routing | Code pre-classifier: routine → `gemini-3.5-flash-lite`; high-priority/SLA-breached, cold chain, previously reviewed → `gemini-3.8-flash`. Cheap answers that are a reroute, a review or low confidence escalate once. No silent downgrade when the strong model is down |
+| Model routing | Code pre-classifier: routine → `gemini-3.5-flash-lite`; high-priority/SLA-breached, cold chain, previously reviewed → `gemini-3.5-flash` (then `gemini-3.8-flash`). Cheap answers that are a reroute, a review or low confidence escalate once. No silent downgrade when the strong model is down |
 | Result cache | Same shipment data + same prompt version → stored answer, 0 tokens (`X-Cache: hit`). Reviews are never cached |
 | Provider prompt caching | Stable prefix first; `cached_tokens` recorded. Gemini 3.x implicit caching needs ≥4,096 tokens and our prompt is ~1k, so this lever is small here (documented, not claimed) |
 | Parallel tools | Read-only tool calls in one turn run concurrently |
