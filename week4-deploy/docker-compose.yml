@@ -1,0 +1,49 @@
+# Local production-like stack: API + Postgres.   cd week4-deploy && docker compose up -d --build
+services:
+  api:
+    build:
+      context: ..                       # repo root (the image needs week1/, week2/graph, fixtures/)
+      dockerfile: Dockerfile
+    env_file: ../.env                   # keys arrive at RUNTIME, never baked into the image
+    environment:
+      DATABASE_URL: postgresql://agent:agent@db:5432/agentdb   # "db" = the service name below
+      AGENT_VERBOSE: "1"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy      # start only when Postgres really accepts connections
+    read_only: true                     # read-only root filesystem
+    tmpfs:
+      - /tmp
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent
+      POSTGRES_DB: agentdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data # data survives container restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agentdb"]
+      interval: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+volumes:
+  pgdata:

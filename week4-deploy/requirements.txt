@@ -1,0 +1,12 @@
+# Runtime dependencies of the API container (pinned: reproducible builds, supply-chain control)
+fastapi==0.165.2
+uvicorn==0.55.0
+openai==3.65.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+langgraph==1.2.25
+langgraph-checkpoint-postgres==3.2.1
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
+opentelemetry-sdk==1.46.1
+opentelemetry-exporter-otlp-proto-http==1.46.1

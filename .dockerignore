@@ -1,0 +1,23 @@
+# Keep secrets and anything the API doesn't need out of the image / build context
+.env
+.env.*
+!.env.example
+.venv*
+.git
+.github
+__pycache__
+*.pyc
+.pytest_cache
+.vscode
+logs/
+scratch/
+docs/
+tests/
+!tests/golden_cases.json
+!tests/eval_results.json
+promptfoo/
+week1/ts/
+week1/python_sdk/
+week2/crewai/
+week2/mcp_server/
+*.md

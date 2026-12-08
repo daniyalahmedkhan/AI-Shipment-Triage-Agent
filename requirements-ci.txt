@@ -1,0 +1,5 @@
+# Offline tests (schema, unit, API with a fake model) — what CI runs on every pull request
+-r week4-deploy/requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+mcp==2.3.0
